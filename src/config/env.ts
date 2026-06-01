@@ -5,7 +5,7 @@ dotenv.config();
 export const config = {
     botToken: process.env.BOT_TOKEN!,
     mongodbUri: process.env.MONGODB_URI!,
-    adminIds: (process.env.ADMIN_IDS || "").split(",").map((id) => id.trim()),
+    adminIds: (process.env.ADMIN_IDS || "").split(",").map((id) => id.trim()).filter(Boolean),
     nodeEnv: process.env.NODE_ENV || "development",
 };
 

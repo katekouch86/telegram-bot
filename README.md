@@ -21,8 +21,20 @@ Fill in `.env` with your values:
 | ------------ | ----------------------------------------------------------------- |
 | BOT_TOKEN    | Telegram bot token from @BotFather                                |
 | MONGODB_URI  | MongoDB connection URI — must include `/tg-bot` database name     |
-| ADMIN_IDS    | Comma-separated Telegram user IDs for admin access                |
+| ADMIN_IDS    | Comma-separated Telegram user IDs for admin access (see below)    |
 | NODE_ENV     | `development` or `production`                                     |
+
+### ADMIN_IDS format
+
+Set one or more Telegram user IDs, separated by commas:
+
+```
+ADMIN_IDS=907741677
+ADMIN_IDS=907741677,7273958700
+ADMIN_IDS=907741677, 7273958700, 123456789
+```
+
+Spaces around commas are ignored. To find a Telegram user ID, message [@userinfobot](https://t.me/userinfobot) on Telegram.
 
 ### MONGODB_URI format
 
@@ -100,9 +112,13 @@ Without delete permission the bot still works, but command messages will remain 
 5. Add environment variables:
    - `BOT_TOKEN` — your Telegram bot token
    - `MONGODB_URI` — full MongoDB Atlas connection string (must include `/tg-bot`)
-   - `ADMIN_IDS` — comma-separated admin Telegram user IDs
+   - `ADMIN_IDS` — comma-separated admin Telegram user IDs (e.g. `907741677,7273958700`)
    - `NODE_ENV` — `production`
 6. Railway will build and start the bot automatically.
+
+### Updating admin list on Railway
+
+To add or remove admins, update the `ADMIN_IDS` variable in Railway **Variables** tab and redeploy the service. Changes to environment variables require a restart to take effect.
 
 ### MongoDB Atlas Network Access
 
